@@ -2,7 +2,6 @@ import { expect, type Locator, type Page } from '@playwright/test';
 
 export class Actions {
     readonly page;
-    readonly browseSweetsButton;
     readonly navigateToBasketButton;
     readonly numberOfItems;
     readonly basket;
@@ -34,7 +33,7 @@ export class Actions {
         await expect(this.navigateToBasketButton).toBeAttached();
         await this.navigateToBasketButton.click()
     }
-    async verifyItemsInBasket(itemName) {
+    async verifyItemsInBasket(itemName: string) {
         await expect(this.basket).toContainText(itemName);
     }
     async removeItemFromBasket(itemName: string) {
