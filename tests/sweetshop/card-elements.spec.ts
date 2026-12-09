@@ -5,9 +5,9 @@ import { Browse } from '../../page-objects/sweetshop/Browse';
 
 
 test.describe.serial('Validating the elements on the first card', () => {
-    let basket;
-    let card;
-    let browse;
+    let basket: Basket;
+    let card: Card;
+    let browse: Browse;
     test.beforeEach(async ({ page }) => {
         basket = new Basket(page);
         card = new Card(page);
@@ -16,7 +16,12 @@ test.describe.serial('Validating the elements on the first card', () => {
     });
 
     test('Should validate that all elements appear on the first card', async ({ page }) => {
-        await card.verifyElementsInCard();
+        await card.verifyCardToBeVisible();
+        await card.verifyCardImageToBeVisible();
+        await card.verifyCardTitleToBeVisible();
+        await card.verifyCardTextToBeVisible();
+        await card.verifyCardPriceToBeVisible();
+        await card.verifyAddToBasketButtonToBeVisible();
     });
 })
 
