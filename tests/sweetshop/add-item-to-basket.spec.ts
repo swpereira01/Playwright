@@ -3,8 +3,8 @@ import { Browse } from '../../page-objects/sweetshop/Browse';
 import { Actions } from '../../page-objects/sweetshop/Actions';
 
 test.describe.serial('User should be able to add an item to the basket', () => {
-    let browse;
-    let actions;
+    let browse: Browse;
+    let actions: Actions;
     test.beforeEach(async ({ page }) => {
         browse = new Browse(page);
         actions = new Actions(page);
