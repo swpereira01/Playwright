@@ -5,9 +5,9 @@ import { Browse } from '../../page-objects/sweetshop/Browse';
 
 
 test.describe.serial('User should be able to empty the basket', () => {
-    let basket;
-    let actions;
-    let browse;
+    let basket: Basket;
+    let actions: Actions;
+    let browse: Browse;
     test.beforeEach(async ({ page }) => {
         basket = new Basket(page);
         actions = new Actions(page);
